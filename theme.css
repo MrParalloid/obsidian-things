@@ -1,7 +1,7 @@
 /*──────────────────────────────────────
 Things 3 Theme for Obsidian
-Version 2.7.6
-@paralloid, 2026-10-27
+Version 2.7.7
+@paralloid, 2026-12-10
 ───────────────────────────────────────*/
 
 /* @settings
@@ -984,6 +984,18 @@ body:not(.is-mobile) .menu {
     box-shadow: 0 0px 22px rgba(0, 0, 0, 0.3);
 }
 
+/* Date and time picker (Obsidian 1.16+): it uses --menu-background but is not a .menu,
+   so in the light theme it needs light text on the dark popup */
+.theme-light .date-input-popup {
+    --text-normal: #ffffff;
+    --text-muted: #c0c0c0;
+    --text-faint: #7d828a;
+    --text-accent: #4f9eff;
+    --date-picker-day-color-hover: #ffffff;
+    --date-picker-day-background-hover: rgba(255, 255, 255, 0.1);
+    color: var(--text-normal);
+}
+
 body.is-mobile .menu-item {
     padding-top: 10px !important;
     padding-bottom: 10px !important;
@@ -1275,8 +1287,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active {
     color: var(--text-on-accent);
 }
 body.is-phone {
-    .menu,
-    .mobile-tab-switcher {
+    .menu {
         animation: slide-in 0.16s var(--anim-motion-jumpy);
         transform-origin: bottom right;
     }
